@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login & Sign Up - Fashion Haven</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+       
+        body {
+            background: linear-gradient(to right, #ff6e7f, #bfe9ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            padding: 30px 40px;
+            width: 350px;
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, #36d1dc, #5b86e5);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: linear-gradient(to right, #5b86e5, #36d1dc);
+        }
+
+        .switch {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .switch a {
+            color: #007bff;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        #message {
+            color: red;
+            margin-top: 10px;
+        }
+        body {
+             margin: 0;
+             padding: 0;
+             font-family: Arial, sans-serif;
+             background-image: url('fashion5.jpg'); /* <-- your actual image path */
+             background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+}
+
+    </style>
+</head>
+<body>
+
+<div class="container" id="authBox">
+    <h2 id="formTitle">Login</h2>
+    <form id="loginForm">
+        <input type="text" id="loginUsername" placeholder="Username" required>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <button type="submit">Login</button>
+        <p class="switch">Not registered yet? <a onclick="switchToSignUp()">Sign Up</a></p>
+    </form>
+
+    <form id="signupForm" style="display:none;">
+        <input type="text" id="signupUsername" placeholder="Username" required>
+        <input type="password" id="signupPassword" placeholder="Password" required>
+        <button type="submit">Sign Up</button>
+        <p class="switch">Already have an account? <a onclick="switchToLogin()">Login</a></p>
+    </form>
+    <p id="message"></p>
+</div>
+
+<script>
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+    const message = document.getElementById('message');
+    const formTitle = document.getElementById('formTitle');
+
+    function switchToSignUp() {
+        loginForm.style.display = 'none';
+        signupForm.style.display = 'block';
+        formTitle.textContent = 'Sign Up';
+        message.textContent = '';
+    }
+
+    function switchToLogin() {
+        signupForm.style.display = 'none';
+        loginForm.style.display = 'block';
+        formTitle.textContent = 'Login';
+        message.textContent = '';
+    }
+
+    loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const username = document.getElementById('loginUsername').value;
+        const password = document.getElementById('loginPassword').value;
+
+        const storedUser = localStorage.getItem(username);
+        if (storedUser && JSON.parse(storedUser).password === password) {
+            message.style.color = 'green';
+            message.textContent = 'Login successful! Redirecting...';
+            setTimeout(() => {
+                window.location.href = "index3.html"; // Replace with your home page
+            }, 1000);
+        } else {
+            message.style.color = 'red';
+            message.textContent = 'Invalid credentials or user does not exist.';
+        }
+    });
+
+    signupForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const username = document.getElementById('signupUsername').value;
+        const password = document.getElementById('signupPassword').value;
+
+        if (localStorage.getItem(username)) {
+            message.style.color = 'red';
+            message.textContent = 'User already exists. Please log in.';
+            switchToLogin();
+        } else {
+            localStorage.setItem(username, JSON.stringify({ password }));
+            message.style.color = 'green';
+            message.textContent = 'Sign-up successful! Please log in.';
+            switchToLogin();
+        }
+    });
+</script>
+
+</body>
+</html>
